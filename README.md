@@ -13,3 +13,9 @@ Noods is an independent Bristol-based radio station broadcasting worldwide.
 * Unit Tests with XCTest, RxBlocking
 * User flow UI testing
 * Snapshot UI testing
+
+## 📦 Local packages
+
+* `Packages/streamplayer-kmp` is a git submodule (`git submodule update --init`).
+* `Packages/expandable-player` is a git worktree of `https://bitbucket.org/markturnip/expandable-player.git` and is not tracked. Recreate it from an existing clone of that repo with:
+  `git -C <expandable-player clone> worktree add --detach "$PWD/Packages/expandable-player" origin/main`
