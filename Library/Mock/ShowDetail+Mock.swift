@@ -22,6 +22,8 @@ extension ShowDetail {
     guestmix: false,
     artworkSmall: "https://www.panel.noodsradio.com/media/pages/shows/2022/03/join-the-future-a-history-of-bassline-part-2-2005-2022-23rd-march-22/52f499e4a8-1648117953/jtd-100x100.jpg",
     mixcloud: "",
+    soundcloud: nil,
+    artworkMedium: nil,
     resident: [],
     showsByArtist: [],
     similarShows: []
