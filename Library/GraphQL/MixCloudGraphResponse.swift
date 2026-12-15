@@ -12,11 +12,11 @@ struct MixCloudGraphResponse: Decodable {
         var urlRoot: String?
       }
       
-      var streamInfo: StreamInfo
-      var picture: Picture
+      var streamInfo: StreamInfo?
+      var picture: Picture?
       var audioLength: Int?
     }
-    var cloudcastLookup: Cloudcast
+    var cloudcastLookup: Cloudcast?
   }
   var data: MixCloudGraphData
 }

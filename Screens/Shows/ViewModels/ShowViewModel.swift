@@ -13,6 +13,7 @@ protocol ShowDetailViewOutput: ShowCellOutput {
   var tracklist: NSAttributedString? { get }
   var mixcloud: URL? { get }
   var soundcloud: URL? { get }
+  var playerItem: PlayerItem? { get }
 }
 
 extension ShowViewModel: ShowCellOutput & ShowDetailViewOutput { }
