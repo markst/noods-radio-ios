@@ -1,8 +1,8 @@
 import RxSwift
 
 struct MockRepository: NoodsRepository {
-  func shows() -> Single<[Show]> {
-    .just([ Show.mock ])
+  func showsFeed() -> Single<ShowsFeed> {
+    .just(ShowsFeed(featured: [Show.mock], latest: [Show.mock]))
   }
   func collections() -> Single<[ShowCollection]> {
     .just([])

@@ -4,7 +4,7 @@ import RxMoya
 import RxSwift
 
 protocol NoodsRepository {
-  func shows() -> Single<[Show]>
+  func showsFeed() -> Single<ShowsFeed>
   func collections() -> Single<[ShowCollection]>
   func residents() -> Single<[ResidentSummary]>
   func showDetail(id: String) -> Single<ShowDetail>
@@ -25,12 +25,11 @@ struct Repository {
 }
 
 extension Repository: NoodsRepository {
-  func shows() -> Single<[Show]> {
+  func showsFeed() -> Single<ShowsFeed> {
     provider.rx
       .request(.shows)
       .filterSuccessfulStatusCodes()
-      .map([Show].self,
-           atKeyPath: "featured",
+      .map(ShowsFeed.self,
            using: JSONDecoder.default,
            failsOnEmptyData: false
       )
@@ -91,4 +90,22 @@ extension Repository {
       .filterSuccessfulStatusCodes()
       .map(SoundcloudToken.self, using: JSONDecoder.default, failsOnEmptyData: false)
   }
+}
+
+/// Callers that ask for the schedule while a request is already in flight share that request.
+/// Nothing is kept once it completes, so the next call fetches again.
+final class SharedScheduleRepository: NoodsRepository {
+  private let base: NoodsRepository
+  private lazy var sharedSchedule = base.schedule().asObservable().share(replay: 1, scope: .whileConnected)
+
+  init(_ base: NoodsRepository) {
+    self.base = base
+  }
+
+  func showsFeed() -> Single<ShowsFeed> { base.showsFeed() }
+  func collections() -> Single<[ShowCollection]> { base.collections() }
+  func residents() -> Single<[ResidentSummary]> { base.residents() }
+  func showDetail(id: String) -> Single<ShowDetail> { base.showDetail(id: id) }
+  func soundcloudToken(sessionId: String) -> Single<SoundcloudToken> { base.soundcloudToken(sessionId: sessionId) }
+  func schedule() -> Single<[ScheduleEvent]> { sharedSchedule.asSingle() }
 }

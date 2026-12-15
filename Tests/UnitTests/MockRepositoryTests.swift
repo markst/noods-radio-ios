@@ -16,15 +16,13 @@ class MockRepositoryTests: XCTestCase {
   }
 
   func testShowsMock() throws {
-    let shows = try repository
-      .shows()
+    let feed = try repository
+      .showsFeed()
       .toBlocking()
-      .toArray()
+      .first()
 
-    XCTAssertNotNil(shows)
-
-    XCTAssertEqual(shows[0].first?.id, "123")
-    XCTAssertEqual(shows[0].first?.title, "Test")
+    XCTAssertEqual(feed?.latest.first?.id, "123")
+    XCTAssertEqual(feed?.latest.first?.title, "Test")
   }
 
   func testShowDetailMock() throws {

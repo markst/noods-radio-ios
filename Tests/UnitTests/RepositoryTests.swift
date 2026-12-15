@@ -18,15 +18,35 @@ class RepositoryTests: XCTestCase {
 
   }
 
-  func testShowsOnline() throws {
-    let shows = try repository
-      .shows()
+  func testShowsFeedOnline() throws {
+    let feed = try repository
+      .showsFeed()
       .debug()
       .toBlocking()
-      .toArray()
+      .first()
 
-    XCTAssertNotNil(shows)
-    XCTAssertTrue(shows.count > 0)
+    XCTAssertFalse(feed?.latest.isEmpty ?? true)
+    XCTAssertFalse(feed?.featured.isEmpty ?? true)
+  }
+
+  func testCollectionsOnline() throws {
+    let collections = try repository
+      .collections()
+      .toBlocking()
+      .first()
+
+    XCTAssertFalse(collections?.isEmpty ?? true)
+    XCTAssertTrue(collections?.contains { $0.type == "series" } ?? false)
+    XCTAssertTrue(collections?.contains { $0.type == "takeover" } ?? false)
+  }
+
+  func testPromotedResidentsOnline() throws {
+    let residents = try repository
+      .residents()
+      .toBlocking()
+      .first()
+
+    XCTAssertFalse(residents?.isEmpty ?? true)
   }
 
   func testShowDetailOnline() throws {
@@ -59,9 +79,19 @@ class RepositoryTests: XCTestCase {
     XCTAssertNil(showDetail?.tracklist)
   }
 
-  func testShowsOnlinePerformance() throws {
+  func testSoundcloudTokenOnline() throws {
+    let token = try repository
+      .soundcloudToken(sessionId: "pdkebc27ogdrhbbkggspk7mkic")
+      .toBlocking()
+      .first()
+
+    XCTAssertEqual(token?.id, "pdkebc27ogdrhbbkggspk7mkic")
+    XCTAssertFalse(token?.accessToken.isEmpty ?? true)
+  }
+
+  func testShowsFeedOnlinePerformance() throws {
     self.measure {
-      try? testShowsOnline()
+      try? testShowsFeedOnline()
     }
   }
 
