@@ -1,6 +1,6 @@
 import UIKitPlus
 
-class GenreTagCell: UView {
+class GenreTagView: UView {
   let genre: String
   
   init (_ genre: String) {

@@ -1,4 +1,3 @@
-import RxDataSources
 import Foundation
 
 protocol ShowCellOutput { // ViewModelPressible
@@ -18,8 +17,9 @@ protocol ShowDetailViewOutput: ShowCellOutput {
 
 extension ShowViewModel: ShowCellOutput & ShowDetailViewOutput { }
 
-struct ShowViewModel: Equatable, IdentifiableType {
+struct ShowViewModel: Equatable, Identifiable {
   let identity: String
+  var id: String { identity }
   let title: String
   let image: URL?
   let date: String
