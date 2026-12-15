@@ -11,6 +11,14 @@ extension JSONDecoder {
 }
 
 extension JSONDecoder {
+  static var iso8601: JSONDecoder {
+    let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .iso8601
+    return decoder
+  }
+}
+
+extension JSONDecoder {
   func decode<T: Decodable>(_ type: T.Type, from data: Data, keyPath: String) throws -> T {
     let toplevel = try JSONSerialization.jsonObject(with: data)
     if let nestedJson = (toplevel as AnyObject).value(forKeyPath: keyPath) {

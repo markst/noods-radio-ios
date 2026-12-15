@@ -7,9 +7,9 @@ enum PanelApi {
   case collections
   case donate
   case info
-  case latest
-  case guests
   case residents
+  case schedule
+  case refresh(sessionId: String)
   case featured(page: Int)
   case show(id: String)
 }
@@ -26,17 +26,17 @@ extension PanelApi: TargetType {
     case .home:
       return "home.json"
     case .collections:
-      return "collectionsjson"
+      return "collections.json"
     case .donate:
       return "donate.json"
     case .info:
       return "info.json"
-    case .latest:
-      return "latest.json"
-    case .guests:
-      return "guests.json"
     case .residents:
       return "residents.json"
+    case .schedule:
+      return "shows-schedule.json"
+    case .refresh:
+      return "refresh.json"
     case .featured(let page):
       return "shows/featured.json/page:\(page)"
     case .show(let id):
@@ -46,21 +46,23 @@ extension PanelApi: TargetType {
   
   var method: Moya.Method {
     switch self {
-    case .home, .shows, .collections, .donate, .info, .latest, .guests, .residents, .featured, .show:
+    case .home, .shows, .collections, .donate, .info, .residents, .schedule, .refresh, .featured, .show:
       return .get
     }
   }
   
   var task: Task {
     switch self {
-    case .home, .shows, .collections, .donate, .info, .latest, .guests, .residents, .featured, .show:
+    case .refresh(let sessionId):
+      return .requestParameters(parameters: ["session_id": sessionId], encoding: URLEncoding.queryString)
+    case .home, .shows, .collections, .donate, .info, .residents, .schedule, .featured, .show:
       return .requestPlain
     }
   }
   
   var headers: [String : String]? {
     switch self {
-    case .home, .shows, .collections, .donate, .info, .latest, .guests, .residents, .featured, .show:
+    case .home, .shows, .collections, .donate, .info, .residents, .schedule, .refresh, .featured, .show:
       return ["Content-type": "application/json"]
     }
   }
