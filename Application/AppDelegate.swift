@@ -1,15 +1,12 @@
 import UIKitPlus
-import RxFlow
 
+// UIKitPlus's `BaseApp` is the `@UIApplicationMain` entry point, so the SwiftUI root is hosted from it.
 class AppDelegate: BaseApp {
-
-  let appServices = AppServices(repository: Repository())
-  var coordinator = FlowCoordinator()
 
   @AppBuilder override var body: AppBuilderContent {
     Lifecycle
       .didFinishLaunching { [unowned self] in
-        // Avoid loading `ShowsListViewController` if rendering previews:
+        // Avoid loading the root view if rendering previews:
         if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
           return
         }
@@ -17,25 +14,15 @@ class AppDelegate: BaseApp {
         if ProcessInfo.processInfo.arguments.contains("NoAnimations") {
           UIView.setAnimationsEnabled(false)
         }
-        // Launch app flow:
-        let appFlow = AppFlow(withServices: self.appServices)
+        RootHostingController.styleTabBar()
 
-        self.coordinator.coordinate(
-          flow: appFlow,
-          with: AppStepper(withServices: self.appServices)
-        )
-
-        Flows.use(appFlow, when: .created) { [mainScene] root in
-          mainScene
-            .mainScreen({ root })
-            .switch(to: .main, animation: .fade)
-        }
-      }
-      .willResignActive {
-        
-      }
-      .willEnterForeground {
-        
+        // `PlayerModel` configures the remote command center, which needs `UIApplication.shared`,
+        // so it can't be a stored property of this `UIApplication` subclass.
+        let repository: NoodsRepository = SharedScheduleRepository(Repository())
+        let player = PlayerModel()
+        mainScene
+          .mainScreen({ RootHostingController(repository: repository, player: player) })
+          .switch(to: .main, animation: .fade)
       }
       .supportedInterfaceOrientations { window in
           .portrait

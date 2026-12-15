@@ -3,7 +3,15 @@ import UIKitPlus
 class ShowDetailView: UView {
   
   var refreshControl: URefreshControl = URefreshControl()
-  let playButton = LoadingButton()
+  let playButton: LoadingButton = {
+    let button = LoadingButton()
+    // The resized play image no longer carries the asset name as its label.
+    button.accessibilityLabel = "Play"
+    button.accessibilityIdentifier = "showPlayButton"
+    return button
+  }()
+  private let tags = TagFlowView()
+  private let artwork = RemoteUImage(nil)
   var viewModel: ShowDetailProtocol?
 
   @UState var show: ShowDetailViewOutput?
@@ -11,12 +19,17 @@ class ShowDetailView: UView {
   override func buildView() {
     super.buildView()
 
+    $show.listen { [weak self] (new: ShowDetailViewOutput?) in
+      self?.tags.genres = new?.genres ?? []
+      self?.artwork.setURL(new?.image)
+    }
+
     body {
       UScrollView() {
         UVStack {
           // Header:
           UView() {
-            UImage(url: $show.map({ $0?.image }), loader: .defaultFade)
+            artwork
               .background(.gray)
               .mode(.scaleAspectFill)
               .edgesToSuperview()
@@ -25,7 +38,7 @@ class ShowDetailView: UView {
               UHStack() {
                 UView() {
                   playButton
-                    .image(.play)
+                    .image(.play(height: 20))
                     .centerInSuperview(x: 4, y: 0)
                 }
                 .aspectRatio()
@@ -46,19 +59,8 @@ class ShowDetailView: UView {
                     .alignment(.left)
                     .color(0x828282)
                     .compressionResistance(y: .required)
-                  UCollection(LeftAlignedCollectionViewFlowLayout()
-                    .estimatedItemSize(18, 18)
-                    .scrollDirection(.vertical)
-                    .minimumLineSpacing(4)
-                    .minimumInteritemSpacing(6)
-                    .sectionInset(0)) {
-                      UForEach($show.map({ $0?.genres ?? [] })) {
-                        GenreTagCell($0)
-                      }
-                    }
-                    .scrollEnabled(false)
+                  tags
                     .compressionResistance(y: .required)
-                    .height(>=48)
                 }
                 .spacing(6)
               }
@@ -143,7 +145,7 @@ extension ShowDetailView: Then { }
 
 @available(iOS 13.0, *)
 struct ShowDetailView_Preview: PreviewProvider, DeclarativePreview {
-  static var preview: Preview {
+  static var preview: UIKitPlus.Preview {
     Preview {
       ShowDetailView(frame: .init(x: 0, y: 0, width: 320, height: 320))
         .do({ $0.show = ShowViewModel(show: ShowDetail.mock) })

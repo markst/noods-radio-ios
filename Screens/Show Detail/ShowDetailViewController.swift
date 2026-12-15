@@ -35,6 +35,8 @@ class ShowDetailViewController: ViewController {
       self?.navigationController?.setNavigationBarHidden(false, animated: true)
     }
 
+    detailView.playButton.isEnabled = false
+
     body {
       detailView
         .edgesToSuperview(
@@ -61,6 +63,7 @@ class ShowDetailViewController: ViewController {
       .subscribe(
         onNext: { [weak detailView] show in
           detailView?.show = show
+          detailView?.playButton.isEnabled = show.playerItem != nil
         },
         onError: { [weak detailView]  error in
           print("Error: \(error)")
@@ -85,11 +88,10 @@ class ShowDetailViewController: ViewController {
     detailView.playButton
       .rx.tap
       .compactMap({ [weak self] in
-        self?.detailView.show?.mixcloud
+        self?.detailView.show?.playerItem
       })
-      .bind { [weak self] url in
-        self?.detailView.viewModel?
-          .playShow(url: url)
+      .bind { [weak self] item in
+        self?.detailView.viewModel?.play(item)
       }
       .disposed(by: disposeBag)
   }

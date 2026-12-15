@@ -1,33 +1,32 @@
 import RxRelay
 import RxSwift
 import RxSwiftUtilities
-import RxFlow
 import Foundation
 
-protocol ShowDetailProtocol: Stepper {
+protocol ShowDetailProtocol {
   var refresh: PublishRelay<Void> { get }
   var activityIndicator: ActivityIndicator { get }
 
   func showDetail() -> Observable<ShowViewModel>
-  func playShow(url: URL)
-  func cloudcast(with url: URL) throws -> Observable<MixCloudGraphResponse.MixCloudGraphData.Cloudcast?>
+  func play(_ item: PlayerItem)
 }
 
 struct ShowDetailViewModel: ShowDetailProtocol {
 
   let refresh = PublishRelay<Void>()
   let activityIndicator = ActivityIndicator()
-  let steps = PublishRelay<Step>()
 
   // MARK: - Privates
   private let repository: NoodsRepository
   private let identity: String
+  private let onPlay: (PlayerItem) -> Void
 
   // MARK: - Init
 
-  init(identity: String, repository: NoodsRepository) {
+  init(identity: String, repository: NoodsRepository, onPlay: @escaping (PlayerItem) -> Void = { _ in }) {
     self.identity = identity
     self.repository = repository
+    self.onPlay = onPlay
   }
 
   // MARK: - Functions
@@ -38,14 +37,8 @@ struct ShowDetailViewModel: ShowDetailProtocol {
       .trackActivity(activityIndicator)
       .map(ShowViewModel.init)
   }
-}
 
-extension ShowDetailViewModel {
-  var initialStep: Step {
-    return AppStep.shows
-  }
-
-  public func playShow(url: URL) {
-    self.steps.accept(AppStep.play(url: url))
+  func play(_ item: PlayerItem) {
+    onPlay(item)
   }
 }

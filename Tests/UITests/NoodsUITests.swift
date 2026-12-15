@@ -20,9 +20,10 @@ class NoodsUITests: XCTestCase {
     app.launchArguments = ["NoAnimations"]
     app.launch()
     
-    let cell = app.collectionViews
-      .children(matching: .cell)
-      .element(boundBy: 0)
+    let cell = app
+      .descendants(matching: .any)
+      .matching(identifier: "showCard")
+      .firstMatch
     
     XCTAssertTrue(cell
       .waitForExistence(timeout: 10)
@@ -31,71 +32,32 @@ class NoodsUITests: XCTestCase {
     cell.tap()
     sleep(1)
     
-    let playButton = app
-      .scrollViews
-      .otherElements
-      .buttons["noods play"] // TODO: Add `accessibilityIdentifier`.
+    let playButton = app.buttons["showPlayButton"]
     
     XCTAssertTrue(playButton
       .waitForExistence(timeout: 10)
     )
   }
   
-  func testPlaybackMixcloudFlow() throws {
+  func testPlaybackLiveFlow() throws {
     let app = XCUIApplication()
     app.launchArguments = ["NoAnimations"]
     app.launch()
-    
-    let cell = app.collectionViews
-      .children(matching: .cell)
-      .element(boundBy: 0)
-    
-    XCTAssertTrue(cell
-      .waitForExistence(timeout: 10)
-    )
-    
-    cell.tap()
-    sleep(1)
-    
-    let playButton = app
-      .scrollViews
-      .otherElements
-      .buttons["noods play"] // TODO: Add `accessibilityIdentifier`.
-    
+
+    app.tabBars.buttons["Live"].tap()
+
+    let playButton = app.buttons["livePlayButton"]
     XCTAssertTrue(playButton
       .waitForExistence(timeout: 10)
     )
-    
-    sleep(1)
     playButton.tap()
-    
-    // Expect `Safari` view controller modal:
-    /*
-     XCTAssertTrue(app.otherElements["BrowserView"]
-     .waitForExistence(timeout: 10)
-     )
-     */
-    
-    let mixCloudPlay = app
-      .webViews
-      .webViews
-      .webViews
-      .images["cloudcast image"]
-    
-    XCTAssertTrue(mixCloudPlay
-      .waitForExistence(timeout: 10)
+
+    XCTAssertTrue(app
+      .descendants(matching: .any)["miniPlayer"]
+      .waitForExistence(timeout: 15)
     )
-    
-    // Screenshot as UIImage
-    let _ = app.windows
-      .firstMatch
-      .screenshot()
-      .image
-    
-    // Check against baseline
-    // assertSnapshot(matching: screenshot, as: .image)
   }
-  
+
   func testLaunchPerformance() throws {
     if #available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 7.0, *) {
       // This measures how long it takes to launch your application.
