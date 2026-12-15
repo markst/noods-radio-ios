@@ -12,6 +12,7 @@ protocol ShowDetailViewOutput: ShowCellOutput {
   var descriptio: NSAttributedString? { get }
   var tracklist: NSAttributedString? { get }
   var mixcloud: URL? { get }
+  var soundcloud: URL? { get }
 }
 
 extension ShowViewModel: ShowCellOutput & ShowDetailViewOutput { }
@@ -27,6 +28,7 @@ struct ShowViewModel: Equatable, IdentifiableType {
   let descriptio: NSAttributedString?
   let tracklist: NSAttributedString?
   let mixcloud: URL?
+  let soundcloud: URL?
 
   // MARK: - Init
 
@@ -34,23 +36,31 @@ struct ShowViewModel: Equatable, IdentifiableType {
     self.identity = show.id
     self.title = show.title
     self.date = show.date?.form() ?? ""
-    self.image = show.artworkSmall
+    self.image = show.artworkMedium ?? show.artworkSmall
     self.genres = show.genreTags.map({ $0.uppercased() })
 
     self.descriptio = nil
     self.tracklist = nil
     self.mixcloud = nil
+    self.soundcloud = nil
   }
 
   init(show: ShowDetail) {
     self.identity = show.slug
     self.title = show.title ?? ""
     self.date = show.date?.form() ?? ""
-    self.image = try? show.artworkSmall?.asURL()
+    self.image = try? (show.artworkMedium ?? show.artworkSmall)?.asURL()
     self.genres = show.genreTags?.map({ $0.uppercased() }) ?? []
 
     self.descriptio = show.descriptio?.attributedString ?? .init(string: "")
     self.tracklist = show.tracklist?.attributedString ?? .init(string: "")
-    self.mixcloud = try? show.mixcloud?.asURL()
+    self.mixcloud = Self.url(from: show.mixcloud)
+    self.soundcloud = Self.url(from: show.soundcloud)
+  }
+
+  /// The panel uses `""` for "not on this service".
+  private static func url(from string: String?) -> URL? {
+    guard let string, !string.isEmpty else { return nil }
+    return URL(string: string)
   }
 }

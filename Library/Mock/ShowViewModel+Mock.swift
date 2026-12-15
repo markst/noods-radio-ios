@@ -17,5 +17,6 @@ extension ShowViewModel {
     self.descriptio = nil
     self.tracklist = nil
     self.mixcloud = nil
+    self.soundcloud = nil
   }
 }
