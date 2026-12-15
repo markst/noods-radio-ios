@@ -10,6 +10,11 @@
 		<string>Fonts/hk-grotesk/HKGrotesk-Medium.otf</string>
 		<string>Fonts/hk-grotesk/HKGrotesk-Regular.otf</string>
 		<string>Fonts/hk-grotesk/HKGrotesk-SemiBold.otf</string>
+		<string>Fonts/neue-machina/NeueMachina-Light.otf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
 	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>

@@ -88,3 +88,5 @@ fastlane/test_output
 # https://github.com/johnno1962/injectionforxcode
 
 iOSInjectionProject/
+# Local worktree of bitbucket.org/markturnip/expandable-player (see README)
+/Packages/expandable-player/

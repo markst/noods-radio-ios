@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 55;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -41,7 +41,6 @@
 		6EB2D83C27EE661E00E37069 /* ShowDetailViewModel+Cloudcast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB2D83B27EE661E00E37069 /* ShowDetailViewModel+Cloudcast.swift */; };
 		6EB2D83E27EE674500E37069 /* CloudcastUnitTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB2D83D27EE674500E37069 /* CloudcastUnitTest.swift */; };
 		6EB2D84127EE6B6F00E37069 /* XOREncryption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB2D84027EE6B6F00E37069 /* XOREncryption.swift */; };
-		6EB2D84427EE6D8300E37069 /* RxMusicPlayer in Frameworks */ = {isa = PBXBuildFile; productRef = 6EB2D84327EE6D8300E37069 /* RxMusicPlayer */; };
 		6EB2D84627EE71C200E37069 /* DateFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB2D84527EE71C200E37069 /* DateFormatterTests.swift */; };
 		6EB4985D27EB9A530059DE89 /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = 6EB4985C27EB9A530059DE89 /* Fonts */; };
 		6EB4985F27EC7D040059DE89 /* DateFormatter+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB4985E27EC7D040059DE89 /* DateFormatter+Extensions.swift */; };
@@ -69,6 +68,8 @@
 		6EFEEA7E27EB63EB001586F4 /* AppStepper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EFEEA7D27EB63EB001586F4 /* AppStepper.swift */; };
 		6EFEEA8027EB6411001586F4 /* AppServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EFEEA7F27EB6411001586F4 /* AppServices.swift */; };
 		6EFEEA8227EB6444001586F4 /* AppStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EFEEA8127EB6444001586F4 /* AppStep.swift */; };
+		C2669D1E96A74AA9B8E99646 /* StreamPlayer in Frameworks */ = {isa = PBXBuildFile; productRef = C9C4A407882942569AF9FB6E /* StreamPlayer */; };
+		792C6F6146E3473F84536E11 /* SoundcloudPlayer in Frameworks */ = {isa = PBXBuildFile; productRef = B5D7D7C275D243FF9452B0DA /* SoundcloudPlayer */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -158,8 +159,9 @@
 				6E4928C527EA68DC00F88D8C /* RxDataSources in Frameworks */,
 				6EB4988D27ECA4A70059DE89 /* Atributika in Frameworks */,
 				6E583AA427EA3CF80063B0D7 /* RxMoya in Frameworks */,
-				6EB2D84427EE6D8300E37069 /* RxMusicPlayer in Frameworks */,
 				6E583A6327EA35D40063B0D7 /* UIKitPlus in Frameworks */,
+				C2669D1E96A74AA9B8E99646 /* StreamPlayer in Frameworks */,
+				792C6F6146E3473F84536E11 /* SoundcloudPlayer in Frameworks */,
 				6EFEEA7627EB4C47001586F4 /* RxSwiftUtilities in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -487,7 +489,8 @@
 				6EFEEA7527EB4C47001586F4 /* RxSwiftUtilities */,
 				6EFEEA7827EB4E73001586F4 /* RxFlow */,
 				6EB4988C27ECA4A70059DE89 /* Atributika */,
-				6EB2D84327EE6D8300E37069 /* RxMusicPlayer */,
+				C9C4A407882942569AF9FB6E /* StreamPlayer */,
+				B5D7D7C275D243FF9452B0DA /* SoundcloudPlayer */,
 			);
 			productName = noodsradio;
 			productReference = 6E583A0B27EA224E0063B0D7 /* NoodsRadio.app */;
@@ -558,7 +561,7 @@
 				};
 			};
 			buildConfigurationList = 6E583A0627EA224D0063B0D7 /* Build configuration list for PBXProject "noods-radio" */;
-			compatibilityVersion = "Xcode 13.0";
+			compatibilityVersion = "Xcode 15.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -575,7 +578,8 @@
 				6EFEEA7727EB4E73001586F4 /* XCRemoteSwiftPackageReference "RxFlow" */,
 				6EB4988B27ECA4A70059DE89 /* XCRemoteSwiftPackageReference "Atributika" */,
 				6E6B353E27ED1F870004C4DE /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
-				6EB2D84227EE6D8300E37069 /* XCRemoteSwiftPackageReference "RxMusicPlayer" */,
+				586C2885FC23489CA9B36F8C /* XCLocalSwiftPackageReference "Packages/streamplayer-kmp" */,
+				5F0CA1EF891B45BDB599D14A /* XCLocalSwiftPackageReference "Packages/expandable-player" */,
 			);
 			productRefGroup = 6E583A0C27EA224E0063B0D7 /* Products */;
 			projectDirPath = "";
@@ -753,7 +757,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -808,7 +812,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -888,7 +892,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = R4JGMPEV35;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.noodsradio.noodsradioTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -908,7 +912,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = R4JGMPEV35;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.noodsradio.noodsradioTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -998,6 +1002,17 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		586C2885FC23489CA9B36F8C /* XCLocalSwiftPackageReference "Packages/streamplayer-kmp" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/streamplayer-kmp";
+		};
+		5F0CA1EF891B45BDB599D14A /* XCLocalSwiftPackageReference "Packages/expandable-player" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/expandable-player";
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		6E4928C327EA68DC00F88D8C /* XCRemoteSwiftPackageReference "RxDataSources" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -1017,10 +1032,10 @@
 		};
 		6E583AA227EA3CF80063B0D7 /* XCRemoteSwiftPackageReference "Moya" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/markst/Moya.git";
+			repositoryURL = "https://github.com/Moya/Moya.git";
 			requirement = {
-				branch = master;
-				kind = branch;
+				kind = upToNextMajorVersion;
+				minimumVersion = 15.0.3;
 			};
 		};
 		6E6B353E27ED1F870004C4DE /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */ = {
@@ -1028,15 +1043,7 @@
 			repositoryURL = "https://github.com/pointfreeco/swift-snapshot-testing.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
-		};
-		6EB2D84227EE6D8300E37069 /* XCRemoteSwiftPackageReference "RxMusicPlayer" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/yoheimuta/RxMusicPlayer.git";
-			requirement = {
-				branch = master;
-				kind = branch;
+				minimumVersion = 1.19.7;
 			};
 		};
 		6EB4988B27ECA4A70059DE89 /* XCRemoteSwiftPackageReference "Atributika" */ = {
@@ -1044,7 +1051,7 @@
 			repositoryURL = "https://github.com/psharanda/Atributika.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 4.0.0;
+				minimumVersion = 4.10.1;
 			};
 		};
 		6ED09A4027EA533100C56F6B /* XCRemoteSwiftPackageReference "RxSwift" */ = {
@@ -1052,7 +1059,7 @@
 			repositoryURL = "https://github.com/ReactiveX/RxSwift.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 6.0.0;
+				minimumVersion = 6.10.2;
 			};
 		};
 		6EFEEA7427EB4C47001586F4 /* XCRemoteSwiftPackageReference "RxSwiftUtilities" */ = {
@@ -1094,11 +1101,6 @@
 			package = 6E6B353E27ED1F870004C4DE /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */;
 			productName = SnapshotTesting;
 		};
-		6EB2D84327EE6D8300E37069 /* RxMusicPlayer */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 6EB2D84227EE6D8300E37069 /* XCRemoteSwiftPackageReference "RxMusicPlayer" */;
-			productName = RxMusicPlayer;
-		};
 		6EB4988C27ECA4A70059DE89 /* Atributika */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 6EB4988B27ECA4A70059DE89 /* XCRemoteSwiftPackageReference "Atributika" */;
@@ -1118,6 +1120,14 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 6EFEEA7727EB4E73001586F4 /* XCRemoteSwiftPackageReference "RxFlow" */;
 			productName = RxFlow;
+		};
+		C9C4A407882942569AF9FB6E /* StreamPlayer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreamPlayer;
+		};
+		B5D7D7C275D243FF9452B0DA /* SoundcloudPlayer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SoundcloudPlayer;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
