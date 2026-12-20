@@ -43,6 +43,7 @@ Not built yet: collection and resident rows are not tappable, and there are no p
 | `Library/` | `Models`, `Services` (Moya `PanelApi`, `Repository`), `Player` (`PlayerModel`, stream resolvers), `GraphQL`, `Views`, `Extensions`, `Mock`. |
 | `Tests/` | `UnitTests`, `ViewModelTests`, `ViewTests` (snapshots) and `UITests`. |
 | `Packages/streamplayer-kmp` | Git submodule: the playback package. |
+| `Packages/expandable-player` | The mini/expandable player SwiftUI package, vendored (it was previously an untracked worktree). |
 
 Bundle identifier: `com.noodsradio.ios`. Requires iOS 16+.
 
