@@ -1,4 +1,4 @@
 [submodule "Packages/streamplayer-kmp"]
 	path = Packages/streamplayer-kmp
 	url = https://github.com/markst/streamplayer-kmp
-	branch = feature/static-integration
+	branch = main

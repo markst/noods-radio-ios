@@ -6,7 +6,7 @@ import StreamPlayer
 final class PlayerModel: ObservableObject {
   @Published private(set) var item: PlayerItem?
   @Published private(set) var state: StreamPlayerState = .stopped
-  @Published private(set) var progress: StreamPlayer.Progress?
+  @Published private(set) var progress: PlaybackProgress?
   @Published private(set) var isResolving = false
   @Published private(set) var errorMessage: String?
 
@@ -86,9 +86,7 @@ final class PlayerModel: ObservableObject {
   func refreshLive(_ live: PlayerItem) {
     guard let current = item, current.isLive, live.isLive, current != live else { return }
     item = live
-    let info = live.artworkURL.map { NowPlayingInfo(title: live.title, artist: live.subtitle, artworkURL: $0) }
-      ?? NowPlayingInfo(title: live.title, artist: live.subtitle)
-    info.isLive = true
+    let info = NowPlayingInfo(title: live.title, artist: live.subtitle, artworkURL: live.artworkURL, isLive: true)
     controller.updateNowPlaying(info)
   }
 

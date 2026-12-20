@@ -118,7 +118,7 @@ private struct MiniPlayer: View {
 
   private var fraction: CGFloat {
     guard let progress = player.progress, progress.duration.isFinite, progress.duration > 0 else { return 0 }
-    return CGFloat(min(1, max(0, progress.progress / progress.duration)))
+    return CGFloat(min(1, max(0, progress.elapsed / progress.duration)))
   }
 }
 
@@ -223,7 +223,7 @@ private struct FullPlayer: View {
       .tint(.black)
       .onReceive(player.$progress) { progress in
         guard !isScrubbing, let progress else { return }
-        scrubPosition = progress.progress
+        scrubPosition = progress.elapsed
       }
 
       HStack {
